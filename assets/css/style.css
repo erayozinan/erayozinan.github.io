@@ -294,9 +294,10 @@ h1 em, h2 em { font-style: italic; color: var(--teal); }
 
 .hero-title {
   margin-bottom: 0;
-  font-size: clamp(2.8rem, 13vw, 3.6rem);
+  font-size: clamp(2.3rem, 11.4vw, 3.4rem);
   font-weight: 300;
-  line-height: 1.02;
+  line-height: 1.06;
+  text-wrap: balance;
   letter-spacing: -.028em;
 }
 .lead {
@@ -333,6 +334,7 @@ h1 em, h2 em { font-style: italic; color: var(--teal); }
 }
 
 .hero-actions { display: flex; flex-direction: column; gap: .7rem; }
+.cta-note { margin: 0 0 .3rem; font-size: .95rem; line-height: 1.5; text-align: center; color: var(--ink-soft); }
 
 .hero-portrait {
   position: relative;
@@ -441,8 +443,8 @@ h1 em, h2 em { font-style: italic; color: var(--teal); }
   border-top: 1px solid var(--line);
 }
 .creds li { display: flex; flex-direction: column; line-height: 1.4; }
-.creds strong { font-size: .95rem; font-weight: 600; }
-.creds span { font-size: .88rem; color: var(--ink-soft); }
+.creds strong { font-size: 1.08rem; font-weight: 600; }
+.creds span { font-size: 1.02rem; color: var(--ink-soft); }
 
 .about-actions { display: flex; flex-direction: column; gap: .7rem; }
 
@@ -773,6 +775,7 @@ h1 em, h2 em { font-style: italic; color: var(--teal); }
   .about-actions,
   .contact-actions,
   .finder-actions { flex-direction: row; flex-wrap: wrap; }
+  .cta-note { order: 1; flex-basis: 100%; margin: .2rem 0 0; text-align: left; }
   .feature-grid { grid-template-columns: repeat(3, 1fr); }
   .finder { padding: 2.6rem; text-align: center; }
   .choice-row { display: flex; flex-wrap: wrap; justify-content: center; }
@@ -848,7 +851,7 @@ h1 em, h2 em { font-style: italic; color: var(--teal); }
     min-height: min(780px, calc(100vh - var(--header-h)));
   }
   .hero-copy { display: block; align-self: center; padding-bottom: 4.5rem; }
-  .hero-title { margin-bottom: .45em; font-size: clamp(4rem, 7vw, 6.2rem); }
+  .hero-title { margin-bottom: .45em; font-size: clamp(3.4rem, 5.4vw, 4.9rem); }
   .lead { max-width: 32rem; font-size: 1.2rem; }
   .hero-lead { margin-bottom: 1.4rem; }
   .focus { margin-bottom: 2rem; }
