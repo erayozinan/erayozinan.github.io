@@ -22,18 +22,19 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
 
   /* ---------- Telefonda sabit randevu butonu ----------
-     Sayfadaki randevu butonları ekrandayken gizlenir, değilken görünür. */
+     Sayfadaki WhatsApp butonları gerçekten görünürken gizlenir, değilken görünür.
+     Üst menünün altına giren buton görünür sayılmaz. */
   const sticky = document.querySelector('[data-sticky]');
-  const ctaAreas = [document.querySelector('[data-hero-cta]'), document.querySelector('[data-result-link]'), document.querySelector('.contact-actions')].filter(Boolean);
+  const ctaAreas = document.querySelectorAll('[data-hero-cta] a[href*="wa.me"], [data-result-link], .contact-actions a[href*="wa.me"]');
   if (sticky && 'IntersectionObserver' in window && ctaAreas.length) {
     const visible = new Set();
     const ctaObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.add(entry.target);
+        if (entry.intersectionRatio >= 0.5) visible.add(entry.target);
         else visible.delete(entry.target);
       });
       sticky.classList.toggle('is-visible', visible.size === 0);
-    });
+    }, { rootMargin: '-64px 0px 0px 0px', threshold: [0, 0.5] });
     ctaAreas.forEach((el) => ctaObserver.observe(el));
   } else {
     sticky?.classList.add('is-visible');
